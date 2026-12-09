@@ -1,0 +1,83 @@
+<!-- Годинник з поточним часом, що оновлюється щосекунди. -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Global Time</title>
+
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            background: linear-gradient(90deg, #550782, #895f04);
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 16px;
+            min-height: 100vh;
+            min-height: 100dvh; /* враховує адресний рядок на телефонах */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            user-select: none;
+            gap: 8px;
+        }
+        h1, h5{
+            margin: 0;
+            opacity: 0.8;
+            font-variant-numeric: tabular-nums; /* цифри не "стрибають" */
+        }
+        h1{
+            /* від 40px на телефоні до 70px на ПК */
+            font-size: clamp(40px, 14vw, 70px);
+        }
+        h5{
+            font-size: clamp(16px, 4.5vw, 20px);
+            font-weight: normal;
+        }
+
+        /* Телефон у горизонтальному положенні (низький екран) */
+        @media (max-height: 450px) and (orientation: landscape){
+            h1{
+                font-size: clamp(36px, 12vh, 60px);
+            }
+            h5{
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 id="clock"></h1>
+    <h5 id="date"></h5>
+    <h5 id="ny"></h5>
+    <script>
+        function showTime(){
+            let hour = String(new Date().getHours()).padStart(2,"0");
+            let minutes = String (new Date().getMinutes()).padStart(2,"0");
+            let seconds = String (new Date().getSeconds()).padStart(2,"0");
+            let time = `${hour}:${minutes}:${seconds}`;
+
+            let date = new Date().toLocaleDateString();
+            let now= new Date();
+            let ny = new Date(now.getFullYear()+1,0,1)
+            let y = ny-now;
+            let d = Math.floor(y/(1000*60*60*24));
+            let h = String (Math.floor(y/(1000*60*60)%24)).padStart(2,"0");
+            let m = String (Math.floor(y/(1000*60)%60)).padStart(2,"0");
+            let s = String (Math.floor(y/(1000)%60)).padStart(2,"0");
+            let nyear = `${d} Days ${h}:${m}:${s}`;
+
+            document.getElementById("date").textContent = date;
+            document.getElementById("clock").textContent = time;
+            document.getElementById("ny").textContent = nyear;
+        }
+        setInterval(showTime, 1000);
+        showTime();
+    </script>
+</body>
+</html>
