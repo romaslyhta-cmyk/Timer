@@ -84,8 +84,8 @@
 ## 8. Запуск локально
 
 ```bash
-git clone https://github.com/<username>/<repository>.git
-cd <repository>
+git clone https://github.com/romaslyhta-cmyk/Timer.git
+cd Timer
 # відкрити index.html у браузері
 ```
 
