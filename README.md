@@ -2,8 +2,8 @@
 
 Односторінковий веб-ресурс, що показує поточний час, сьогоднішню дату та зворотний відлік до Нового року. Все оновлюється щосекунди.
 
-🔗 **Демо (GitHub Pages):** https://<username>.github.io/<repository>/
-📁 **Репозиторій:** https://github.com/<username>/<repository>
+🔗 **Демо (GitHub Pages):** https://romaslyhta-cmyk.github.io/Timer/
+📁 **Репозиторій:** https://github.com/romaslyhta-cmyk/Timer
 
 ---
 
